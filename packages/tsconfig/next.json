@@ -1,0 +1,4 @@
+{
+  "extends": "./base.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler", "jsx": "preserve", "noEmit": true, "allowJs": true, "incremental": true, "plugins": [{ "name": "next" }] }
+}

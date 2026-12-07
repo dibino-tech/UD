@@ -1,0 +1,27 @@
+{
+  "name": "user-management-desktop",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.15.0 <27"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @repo/contracts build && pnpm --filter @repo/api exec prisma generate && turbo dev --parallel",
+    "build": "pnpm --filter @repo/contracts build && pnpm --filter @repo/api build && pnpm --filter @repo/web build && pnpm --filter @repo/desktop build",
+    "lint": "turbo lint && pnpm check:no-any",
+    "typecheck": "turbo typecheck",
+    "check:no-any": "node scripts/check-no-any.mjs",
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose down",
+    "db:push": "pnpm --filter @repo/api exec prisma db push",
+    "db:seed": "pnpm --filter @repo/api build && pnpm --filter @repo/api seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "turbo": "^2.7.0",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "^8.50.0",
+    "@repo/eslint-config": "workspace:*"
+  }
+}

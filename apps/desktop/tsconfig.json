@@ -1,0 +1,5 @@
+{
+  "extends": "@repo/tsconfig/node.json",
+  "compilerOptions": { "module": "Node16", "moduleResolution": "Node16", "target": "ES2022", "rootDir": "src", "outDir": "dist", "types": ["node"], "sourceMap": true },
+  "include": ["src/**/*.ts"]
+}

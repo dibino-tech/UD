@@ -1,0 +1,22 @@
+{
+  "name": "@repo/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "cross-env DESKTOP_RENDERER_URL=http://localhost:3000 electron .",
+    "predev": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && electron-builder --dir",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.0",
+    "cross-env": "^10.0.0",
+    "typescript": "^6.0.0",
+    "@repo/tsconfig": "workspace:*"
+  }
+}

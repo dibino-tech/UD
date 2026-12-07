@@ -1,0 +1,19 @@
+appId: com.example.usermanagement
+directories:
+  output: release
+files:
+  - dist/**
+  - package.json
+extraResources:
+  - from: ../web/.next/standalone
+    to: web
+  - from: ../web/.next/static
+    to: web/apps/web/.next/static
+  - from: ../web/public
+    to: web/apps/web/public
+win:
+  target: nsis
+linux:
+  target: AppImage
+mac:
+  target: dmg
